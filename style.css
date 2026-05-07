@@ -1,0 +1,167 @@
+/* 1. THIẾT LẬP CHUNG */
+:root {
+    --primary-green: #16a34a;    /* Màu xanh thương hiệu */
+    --primary-orange: #16a34a;   /* Màu cam điểm nhấn */
+    --text-main: #1f2937;        /* Màu chữ chính */
+    --text-muted: #6b7280;      /* Màu chữ phụ */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2. CĂN GIỮ & BỐ CỤC (CONTAINER) */
+.container-compact {
+    max-width: 1024px; /* Giới hạn chiều rộng nhỏ gọn */
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* 3. HIỆU ỨNG BANNER (HERO) */
+#banner-img {
+    transition: opacity 0.5s ease-in-out; /* Mượt mà khi chuyển ảnh */
+}
+
+.hero-gradient {
+    /* Tạo lớp phủ tối dần sang phải để chữ dễ đọc hơn */
+    background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+/* 4. SẢN PHẨM (PRODUCT CARDS) */
+.product-card {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Nhấc nhẹ thẻ khi di chuột vào */
+}
+
+.product-card img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08); /* Phóng to ảnh nhẹ trong khung */
+}
+
+/* 5. NÚT ĐIỀU HƯỚNG (DOTS) */
+.dot {
+    transition: all 0.3s ease;
+}
+
+/* 6. ĐỐI TÁC (PARTNER LOGOS) */
+.partner-logo {
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.partner-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* 7. HIỆU ỨNG CHỮ & CÁC THÀNH PHẦN NHỎ */
+h1, h2, h3, h4 {
+    letter-spacing: -0.02em; /* Thu hẹp khoảng cách chữ cho sang hơn */
+}
+
+.tracking-widest {
+    letter-spacing: 0.15em; /* Giãn cách chữ cho các chỉ số thống kê */
+}
+
+/* 8. TỐI ƯU THANH CUỘN (SCROLLBAR) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green);
+}
+
+/* 9. RESPONSIVE (ĐIỀU CHỈNH TRÊN MOBILE) */
+@media (max-width: 768px) {
+    .container-compact {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+    
+    h1 {
+        font-size: 2rem !important; /* Thu nhỏ tiêu đề trên điện thoại */
+    }
+}
+
+:root {
+    --primary-green: #16a34a;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+}
+
+/* Căn lề chuẩn cho toàn trang */
+.container-compact {
+    max-width: 1140px; /* Tăng nhẹ để không gian thoáng hơn */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Ép các ảnh Blog/Sản phẩm về cùng 1 tỉ lệ vàng */
+.aspect-ratio-box {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* Tỉ lệ 4:3 */
+    overflow: hidden;
+    border-radius: 1rem;
+    background-color: #f3f4f6;
+}
+
+.aspect-ratio-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Quan trọng: giúp ảnh không bị méo */
+    transition: transform 0.5s ease;
+}
+
+/* Giới hạn số dòng tiêu đề để các thẻ luôn cao bằng nhau */
+.line-clamp-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 3.5rem; /* Độ cao cố định cho 2 dòng tiêu đề */
+}
+
+.line-clamp-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 4.5rem; /* Độ cao cố định cho 3 dòng mô tả */
+}
+
+/* Hiệu ứng hover cho thẻ */
+.hover-card {
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+}
