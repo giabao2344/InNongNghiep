@@ -45,63 +45,163 @@
                 
                 <div class="bg-white p-8 lg:p-12 rounded-[40px] shadow-sm border border-gray-100">
                     <h2 class="text-2xl font-bold text-slate-900 mb-8">Gửi tin nhắn cho chúng tôi</h2>
-                    <form action="#" class="space-y-6">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Họ và tên *</label>
-                            <input type="text" placeholder="Nhập họ và tên của bạn" 
-                                   class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Email *</label>
-                                <input type="email" placeholder="email@example.com" 
-                                       class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Số điện thoại</label>
-                                <input type="tel" placeholder="0123 456 789" 
-                                       class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Nội dung *</label>
-                            <textarea placeholder="Nhập nội dung bạn muốn gửi..." rows="4" 
-                                      class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm"></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-brand text-white py-4 rounded-2xl font-bold hover:bg-green-600 transition shadow-lg shadow-green-100">GỬI TIN NHẮN</button>
-                    </form>
+                
+<form action="https://formspree.io/f/YOUR_ENDPOINT" method="POST" class="space-y-6">
+    <div>
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Họ và tên *</label>
+        <input type="text" name="name" required placeholder="Nhập họ và tên của bạn" 
+               class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Email *</label>
+            <input type="email" name="email" required placeholder="email@example.com" 
+                   class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
+        </div>
+        <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Số điện thoại</label>
+            <input type="tel" name="phone" placeholder="0123 456 789" 
+                   class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm">
+        </div>
+    </div>
+    <div>
+        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Nội dung *</label>
+        <textarea name="message" required placeholder="Nhập nội dung bạn muốn gửi..." rows="4" 
+                  class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm"></textarea>
+    </div>
+    <!-- Sản phẩm cần tư vấn -->
+<div>
+    <label class="block text-xs font-bold uppercase text-slate-400 mb-3">
+        Sản phẩm cần tư vấn
+    </label>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600">
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="product[]" value="Lịch Tết" class="accent-green-600">
+            Lịch Tết
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="product[]" value="Hộp cứng" class="accent-green-600">
+            Hộp cứng
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="product[]" value="Túi giấy" class="accent-green-600">
+            Túi giấy
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="product[]" value="Chưa rõ – cần tư vấn" class="accent-green-600">
+            Chưa rõ – cần tư vấn
+        </label>
+    </div>
+</div>
+
+<!-- Mục đích sử dụng -->
+<div>
+    <label class="block text-xs font-bold uppercase text-slate-400 mb-3">
+        Mục đích sử dụng
+    </label>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600">
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="purpose[]" value="Quà tặng doanh nghiệp" class="accent-green-600">
+            Quà tặng doanh nghiệp
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="purpose[]" value="Bao bì sản phẩm" class="accent-green-600">
+            Bao bì sản phẩm
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="purpose[]" value="Sự kiện / marketing" class="accent-green-600">
+            Sự kiện / marketing
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="checkbox" name="purpose[]" value="Khác" class="accent-green-600">
+            Khác
+        </label>
+    </div>
+</div>
+
+<!-- File thiết kế -->
+<div>
+    <label class="block text-xs font-bold uppercase text-slate-400 mb-3">
+        Quý khách đã có file thiết kế chưa?
+    </label>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-gray-600">
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="radio" name="design_file" value="Đã có file" class="accent-green-600">
+            Đã có file
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="radio" name="design_file" value="Chưa có" class="accent-green-600">
+            Chưa có
+        </label>
+
+        <label class="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl cursor-pointer">
+            <input type="radio" name="design_file" value="Cần hỗ trợ" class="accent-green-600">
+            Cần hỗ trợ
+        </label>
+    </div>
+</div>
+
+<!-- Mô tả thêm -->
+<div>
+    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">
+        Mô tả thêm
+    </label>
+
+    <textarea 
+        name="more_detail"
+        rows="4"
+        placeholder="Ví dụ: số lượng in, kích thước, thời gian cần hoàn thành..."
+        class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none text-sm"
+    ></textarea>
+</div>
+    <button type="submit" class="w-full bg-brand text-white py-4 rounded-2xl font-bold hover:bg-green-600 transition shadow-lg shadow-green-100">
+        GỬI TIN NHẮN
+    </button>
+</form>
                 </div>
+                
 
                 <div class="flex flex-col justify-between">
                     <div class="space-y-8 mb-12">
                         <h2 class="text-2xl font-bold text-slate-900">Thông tin liên hệ</h2>
                         
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0">📍</div>
+                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0"></div>
                             <div>
                                 <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wider mb-1">Địa chỉ</h4>
-                                <p class="text-sm font-light text-gray-500">123 Đường Nông Nghiệp, Quận 1, TP.HCM</p>
+                                <p class="text-sm font-light text-gray-500">Văn phòng: Nhà lô 4, tập thể Tin học, phường Cầu Giấy, TP.Hà Nội</p>
+                                <p class="text-sm font-light text-gray-500">Xưởng: Số 54, Ngõ 459 phố Bạch Mai, TP.Hà Nội</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0">📞</div>
+                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0"></div>
                             <div>
                                 <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wider mb-1">Điện thoại</h4>
-                                <p class="text-sm font-light text-gray-500">0123 456 789</p>
+                                <p class="text-sm font-light text-gray-500">091413865</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0">✉️</div>
+                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0"></div>
                             <div>
                                 <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wider mb-1">Email</h4>
-                                <p class="text-sm font-light text-gray-500">info@lichnongnghiep.vn</p>
+                                <p class="text-sm font-light text-gray-500">Ketoan.inbaobinn2022@gmail.com</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0">⏰</div>
+                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-brand flex-shrink-0"></div>
                             <div>
                                 <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wider mb-1">Giờ làm việc</h4>
                                 <p class="text-sm font-light text-gray-500">Thứ 2 - Thứ 7: 8:00 - 18:00</p>
@@ -157,9 +257,10 @@
             <div>
                 <h5 class="font-bold mb-6">Thông tin liên hệ</h5>
                 <ul class="space-y-4 text-gray-500 text-sm">
-                    <li> 123 Đường Nông Nghiệp, Quận 1, TP.HCM</li>
-                    <li>0123 456 789</li>
-                    <li>info@lichnongnghiep.vn</li>
+                    <li> Văn phòng: Nhà lô 4, tập thể Tin học, phường Cầu Giấy, TP.Hà Nội</li>
+                    <li> Xưởng: Số 54, Ngõ 459 phố Bạch Mai, TP.Hà Nội </li>
+                    <li>Hotline: 0848332468 – 0368219865 - 0971789922</li>
+                    <li>Ketoan.inbaobinn2022@gmail.com</li>
                 </ul>
             </div>
             <div>
@@ -179,6 +280,19 @@
             </div>
         </div>
     </footer>
-
+<!-- Floating Social Buttons -->
+<div class="fixed bottom-6 right-6 flex flex-col gap-4 z-[100]">
+    <!-- Zalo -->
+    <a href="https://zalo.me/091413865" target="_blank" class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" class="w-8 h-8">
+    </a>
+    
+    <!-- Facebook Messenger -->
+    <a href="https://m.me/your.facebook.id" target="_blank" class="w-14 h-14 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.908 1.462 5.497 3.746 7.158V22l3.418-1.875c.875.243 1.8.375 2.836.375 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.091 12.116l-2.582-2.753-5.045 2.753 5.545-5.889 2.582 2.753 5.045-2.753-5.545 5.889z"/>
+        </svg>
+    </a>
+</div>
 </body>
 </html>
