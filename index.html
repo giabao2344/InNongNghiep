@@ -1,41 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LICH Nông Nghiệp - Giải pháp in ấn chuyên nghiệp</title>
+    <title>Lịch Nông Nghiệp - Giải pháp in ấn & bao bì chuyên nghiệp</title>
+    <meta name="description" content="Xưởng in lịch Tết, bao bì, hộp cứng, túi giấy chuyên nghiệp cho doanh nghiệp. Sản xuất trực tiếp, chất lượng cao, giá cạnh tranh.">
+    <link rel="icon" href="image/x2Mf_logo (1).png" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brand: { green:'#34a853', dark:'#278a41', orange:'#f9a825' } }, fontFamily: { sans:['Be Vietnam Pro','sans-serif'] } } } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        body { font-family: 'Be Vietnam Pro', sans-serif; }
-        .hero-gradient {
-            background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
-        }
-        .product-card:hover img { transform: scale(1.05); }
-        .transition-all { transition: all 0.3s ease; }
-    
-    /* Làm cho toàn bộ nội dung văn bản nhỏ lại */
-    p {
-        font-size: 14px !important; /* Cỡ chữ nhỏ hơn */
-        line-height: 1.5;           /* Khoảng cách dòng vừa phải */
-    }
-
-    /* Nếu chỉ muốn nhỏ ở một vùng nhất định (ví dụ: trong card) */
-    .sample-card p {
-        font-size: 13px !important;
-        color: #666;
-    }
-
-    /* Chỉnh tiêu đề nhỏ lại một chút cho cân đối */
-    h1 {
-        font-size: 40px !important; /* Thay vì 56px như cũ */
-    }
-</style>
-
 </head>
-<body class="bg-white text-gray-800">
+<body class="bg-white">
 
     <header class="bg-white sticky top-0 z-50 shadow-sm px-4 md:px-16 py-4 flex items-center justify-between">
         <div class="flex items-center">
@@ -58,311 +38,278 @@
     </header>
 
 <section class="px-4 md:px-8 py-4">
-    <div class="relative h-[400px] md:h-[550px] rounded-[2rem] overflow-hidden bg-gray-900 group" data-aos="fade-up">
-        <img id="banner-img" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2000" 
-             class="absolute inset-0 w-full h-full object-cover opacity-60 transition-opacity duration-500" alt="Banner">
-        
+    <div class="relative h-[420px] md:h-[560px] rounded-[2rem] overflow-hidden bg-slate-900 group" data-aos="fade-up">
+        <img id="banner-img" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2000"
+             class="absolute inset-0 w-full h-full object-cover opacity-60" alt="Xưởng in ấn Lịch Nông Nghiệp">
+
         <div class="absolute inset-0 hero-gradient flex items-center px-8 md:px-20">
             <div class="max-w-2xl text-white">
-                <h1 id="banner-title" class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                <span class="badge-pill bg-white/15 text-white inline-block mb-5">Xưởng sản xuất trực tiếp</span>
+                <h1 id="banner-title" class="text-white text-4xl md:text-6xl font-extrabold leading-tight mb-6">
                     Giải pháp in ấn <br> chuyên nghiệp
                 </h1>
-                <p class="text-lg md:text-xl mb-8 opacity-90 font-light">
-                    Chất lượng cao, giá cả cạnh tranh, giao hàng nhanh chóng
+                <p class="text-base md:text-xl mb-8 opacity-90 font-light !text-white/90">
+                    Xưởng in lịch Tết & hộp quà doanh nghiệp – sản xuất trực tiếp, giao hàng toàn quốc.
                 </p>
-                <button class="bg-green-500 hover:bg-green-600 text-white px-10 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105">
-                    Khám phá ngay
-                </button>
+                <a href="dich-vu.html" class="btn-primary !px-8 !py-3.5 text-base">Khám phá ngay →</a>
             </div>
         </div>
 
         <div class="absolute inset-y-0 left-5 flex items-center">
-            <button onclick="prevSlide()" class="bg-white/10 hover:bg-white/20 p-3 rounded-full text-white backdrop-blur-sm z-10">❮</button>
+            <button data-slide="prev" class="bg-white/10 hover:bg-white/25 p-3 rounded-full text-white backdrop-blur-sm z-10 transition">❮</button>
         </div>
         <div class="absolute inset-y-0 right-5 flex items-center">
-            <button onclick="nextSlide()" class="bg-white/10 hover:bg-white/20 p-3 rounded-full text-white backdrop-blur-sm z-10">❯</button>
+            <button data-slide="next" class="bg-white/10 hover:bg-white/25 p-3 rounded-full text-white backdrop-blur-sm z-10 transition">❯</button>
         </div>
 
-        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
-            <div class="dot w-3 h-3 bg-white rounded-full opacity-100 cursor-pointer"></div>
-            <div class="dot w-3 h-3 bg-white/50 rounded-full opacity-100 cursor-pointer"></div>
-            <div class="dot w-3 h-3 bg-white/50 rounded-full opacity-100 cursor-pointer"></div>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2">
+            <div class="dot w-3 h-3 bg-white rounded-full"></div>
+            <div class="dot w-3 h-3 bg-white/50 rounded-full"></div>
+            <div class="dot w-3 h-3 bg-white/50 rounded-full"></div>
         </div>
     </div>
 </section>
 
-    <section class="py-16 px-4 md:px-16 bg-white" data-aos="fade-up">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold mb-4">Sản phẩm nổi bật</h2>
-            <div class="w-16 h-1 bg-green-500 mx-auto mb-6"></div>
-            <p class="text-gray-500 max-w-2xl mx-auto">Khám phá các giải pháp in ấn đa dạng, đáp ứng mọi nhu cầu của doanh nghiệp bạn</p>
-        </div>
+<section class="section-pad !pt-16 !pb-16 px-4 md:px-16 bg-white" data-aos="fade-up">
+    <div class="text-center mb-12">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-[0.3em]">Sản phẩm</span>
+        <h2 class="text-3xl font-bold mt-3 mb-4">Sản phẩm nổi bật</h2>
+        <div class="w-16 h-1 bg-brand-green mx-auto mb-6"></div>
+        <p class="text-gray-500 max-w-2xl mx-auto">Khám phá các giải pháp in ấn đa dạng, đáp ứng mọi nhu cầu của doanh nghiệp bạn</p>
+    </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div class="product-card group cursor-pointer">
-                <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
-                    <img src="image/img1.jpg" class="w-full h-full object-cover transition-all duration-500">
-                </div>
-                <h3 class="font-bold text-lg">In brochure/tờ rơi</h3>
-                <p class="text-gray-500 text-sm mt-2">Thiết kế và in ấn brochure, tờ rơi chuyên nghiệp</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="group cursor-pointer">
+            <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
+                <img src="image/Screenshot 2026-05-09 103721.png" alt="In lịch quyển" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
             </div>
-            <div class="product-card group cursor-pointer">
-                <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
-                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=500" class="w-full h-full object-cover transition-all duration-500">
-                </div>
-                <h3 class="font-bold text-lg">In bao bì sản phẩm</h3>
-                <p class="text-gray-500 text-sm mt-2">Bao bì sản phẩm đẹp mắt, bảo vệ sản phẩm hiệu quả</p>
-            </div>
-            <div class="product-card group cursor-pointer">
-                <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
-                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=500" class="w-full h-full object-cover transition-all duration-500">
-                </div>
-                <h3 class="font-bold text-lg">In nhãn dán</h3>
-                <p class="text-gray-500 text-sm mt-2">Nhãn dán chất lượng cao, in sắc nét</p>
-            </div>
-            <div class="product-card group cursor-pointer">
-                <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
-                    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=500" class="w-full h-full object-cover transition-all duration-500">
-                </div>
-                <h3 class="font-bold text-lg">In túi giấy/túi nilon</h3>
-                <p class="text-gray-500 text-sm mt-2">Túi giấy, túi nilon in logo thương hiệu</p>
-            </div>
+            <h3 class="font-bold text-lg">In lịch quyển</h3>
+            <p class="text-sm mt-2">Thiết kế và in ấn lịch quyển chuyên nghiệp</p>
         </div>
-        
-        <div class="text-center mt-12">
-            <button class="bg-green-600 text-white px-8 py-3 rounded-full font-medium hover:bg-green-700 transition-all shadow-lg flex items-center mx-auto">
-                <a href="dich-vu.html" class="text-white">Xem toàn bộ danh mục sản phẩm</a> <span class="ml-2">→</span>
-            </button>
+        <div class="group cursor-pointer">
+            <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
+                <img src="image/anhsanpham1.jpg" alt="In hộp cứng" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <h3 class="font-bold text-lg">In hộp cứng</h3>
+            <p class="text-sm mt-2">Hộp cứng sản phẩm đẹp mắt, bảo vệ sản phẩm hiệu quả</p>
         </div>
-    </section>
+        <div class="group cursor-pointer">
+            <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
+                <img src="image/soquatang2.png" alt="Ấn phẩm Tết" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <h3 class="font-bold text-lg">Ấn phẩm Tết</h3>
+            <p class="text-sm mt-2">Ấn phẩm Tết – lưu giữ sắc xuân và không khí đoàn viên ngày đầu năm</p>
+        </div>
+        <div class="group cursor-pointer">
+            <div class="bg-gray-100 rounded-3xl overflow-hidden mb-4 aspect-square">
+                <img src="image/sanphamtui.png" alt="In túi giấy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            </div>
+            <h3 class="font-bold text-lg">In túi giấy/túi nilon</h3>
+            <p class="text-sm mt-2">Túi giấy, túi nilon in logo thương hiệu</p>
+        </div>
+    </div>
 
-    <section class="py-16 bg-gray-50" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <div class="text-center mt-12">
+        <a href="dich-vu.html" class="btn-primary !px-8 !py-3">Xem toàn bộ danh mục sản phẩm →</a>
+    </div>
+</section>
+
+<section class="section-pad !pt-16 !pb-16 bg-slate-50" data-aos="fade-up">
+    <div class="container-page">
         <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold mb-4 text-gray-900">Tại sao chọn LICH nông nghiệp</h2>
-            <p class="text-gray-500 max-w-2xl mx-auto">Chúng tôi cam kết mang đến giải pháp in ấn tốt nhất cho doanh nghiệp của bạn</p>
+            <h2 class="text-3xl font-bold mb-4">Tại sao chọn Lịch Nông Nghiệp</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">Xưởng có kinh nghiệm xử lý nhiều dạng kết cấu hộp từ cơ bản đến phức tạp.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-            
             <div class="flex flex-col items-center md:items-start text-center md:text-left">
-                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">✨</div>
+                <div class="w-14 h-14 bg-green-100 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl">✨</div>
                 <h4 class="font-bold text-xl mb-3">Chất lượng cao</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    Sử dụng công nghệ in hiện đại, chất liệu cao cấp đảm bảo sắc nét, bền đẹp.
-                </p>
+                <p class="leading-relaxed">Có khả năng sản xuất theo các thiết kế riêng của doanh nghiệp, kể cả các mẫu hộp hoặc lịch có yêu cầu kỹ thuật cao.</p>
             </div>
-
             <div class="flex flex-col items-center md:items-start text-center md:text-left">
-                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">🛡️</div>
+                <div class="w-14 h-14 bg-green-100 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl">🛡️</div>
                 <h4 class="font-bold text-xl mb-3">Giá cả hợp lý</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    Báo giá minh bạch, cạnh tranh, nhiều ưu đãi cho khách hàng thân thiết.
-                </p>
+                <p class="leading-relaxed">Báo giá minh bạch, cạnh tranh, nhiều ưu đãi cho khách hàng thân thiết.</p>
             </div>
-
             <div class="flex flex-col items-center md:items-start text-center md:text-left">
-                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">👤</div>
+                <div class="w-14 h-14 bg-green-100 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl">👤</div>
                 <h4 class="font-bold text-xl mb-3">Tư vấn chuyên nghiệp</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    Đội ngũ chuyên gia giàu kinh nghiệm, hỗ trợ tư vấn thiết kế miễn phí.
-                </p>
+                <p class="leading-relaxed">Đáp ứng các mẫu lịch mang dấu ấn riêng của doanh nghiệp, từ nội dung đến hình thức.</p>
             </div>
-
         </div>
     </div>
 </section>
-<section class="py-20 bg-white" data-aos="fade-up">
+
+<section class="section-pad !pt-16 !pb-16 bg-white" data-aos="fade-up">
     <div class="max-w-5xl mx-auto px-4">
-        
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-            
             <div class="text-center">
-                <div class="text-5xl font-bold text-green-600 mb-3 tracking-tight">12+</div>
-                <p class="text-gray-500 font-medium">Năm kinh nghiệm</p>
+                <div class="text-5xl font-bold text-brand-green mb-3 tracking-tight">20+</div>
+                <p class="font-medium">Năm kinh nghiệm</p>
             </div>
-
             <div class="text-center">
-                <div class="text-5xl font-bold text-green-600 mb-3 tracking-tight">2,847</div>
-                <p class="text-gray-500 font-medium">Khách hàng tin tưởng</p>
+                <div class="text-5xl font-bold text-brand-green mb-3 tracking-tight">1000+</div>
+                <p class="font-medium">Khách hàng tin tưởng</p>
             </div>
-
             <div class="text-center">
-                <div class="text-5xl font-bold text-green-600 mb-3 tracking-tight">15,000+</div>
-                <p class="text-gray-500 font-medium">Dự án hoàn thành</p>
+                <div class="text-5xl font-bold text-brand-green mb-3 tracking-tight">5000+</div>
+                <p class="font-medium">Dự án hoàn thành</p>
             </div>
-
         </div>
     </div>
 </section>
 
-      <section class="bg-gray-50 py-16 px-4 md:px-16" data-aos="fade-up">
+<section class="bg-slate-50 section-pad !pt-16 !pb-16 px-4 md:px-16" data-aos="fade-up">
     <div class="text-center mb-10">
         <h2 class="text-3xl font-bold mb-4">Đối tác tin cậy</h2>
-        <p class="text-gray-500">Được tin tưởng bởi các thương hiệu hàng đầu trong ngành nông nghiệp</p>
+        <p class="text-gray-500">Được tin tưởng bởi các thương hiệu hàng đầu</p>
     </div>
-
     <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
-        
         <div class="w-32 md:w-40 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-            <img src="path/to/vinamilk-logo.png" alt="Vinamilk" class="w-full h-auto object-contain">
+            <img src="image/logo-vnpt-png.jpg" alt="Đối tác VNPT" class="w-full h-auto object-contain">
         </div>
-
         <div class="w-32 md:w-40 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-            <img src="path/to/th-truemilk-logo.png" alt="TH True Milk" class="w-full h-auto object-contain">
+            <img src="image/logolpbank.pdf (2).png" alt="Đối tác LPBank" class="w-full h-auto object-contain">
         </div>
-
         <div class="w-32 md:w-40 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-            <img src="path/to/masan-logo.png" alt="Masan Group" class="w-full h-auto object-contain">
+            <img src="image/logo-petrolimex-vector-1.jpg" alt="Đối tác Petrolimex" class="w-full h-auto object-contain">
         </div>
-
         <div class="w-32 md:w-40 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-            <img src="path/to/nutifood-logo.png" alt="Nutifood" class="w-full h-auto object-contain">
+            <img src="image/Logo_Bidv_mới.svg.png" alt="Đối tác BIDV" class="w-full h-auto object-contain">
         </div>
-
         <div class="w-32 md:w-40 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-            <img src="path/to/vissan-logo.png" alt="Vissan" class="w-full h-auto object-contain">
+            <img src="image/Vietcombank_Logo.svg.png" alt="Đối tác Vietcombank" class="w-full h-auto object-contain">
         </div>
-
     </div>
 </section>
-    </section>
 
-    <section class="py-16" data-aos="fade-up">
-        <div class="container-compact px-4">
-           <section class="py-20">
-    <div class="container-compact">
+<section class="section-pad !pt-16 !pb-16 bg-white" data-aos="fade-up">
+    <div class="container-page">
         <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold mb-3 text-gray-900">Tin tức và kiến thức</h2>
+            <h2 class="text-3xl font-bold mb-3">Tin tức và kiến thức</h2>
             <p class="text-gray-500 text-sm">Cập nhật xu hướng và kiến thức hữu ích về in ấn và thiết kế</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10" data-aos="fade-up">
-            <div class="hover-card group cursor-pointer">
-                <div class="aspect-ratio-box mb-5">
-                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế">
-                </div>
-                <div class="flex items-center text-xs text-gray-400 mb-3 font-medium">
-                    <span class="mr-2">📅</span> 15/04/2026
-                </div>
-                <h3 class="font-bold text-xl mb-3 group-hover:text-green-600 transition-colors line-clamp-title">
-                    Xu hướng thiết kế bao bì nông sản 2026
-                </h3>
-                <p class="text-gray-500 text-sm leading-relaxed line-clamp-desc">
-                    Khám phá những xu hướng thiết kế bao bì nông sản mới nhất, từ màu sắc, chất liệu đến phong cách...
-                </p>
-                <div class="mt-auto pt-4">
-                    <a href="blog-post.html" class="text-green-600 font-bold text-sm flex items-center group-hover:gap-2 transition-all">
-                        Đọc thêm <span class="ml-1">→</span>
-                    </a>
-                </div>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div class="hover-card group cursor-pointer" data-aos="fade-up">
                 <div class="aspect-ratio-box mb-5">
-                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế">
+                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế bao bì">
                 </div>
                 <div class="flex items-center text-xs text-gray-400 mb-3 font-medium">
                     <span class="mr-2">📅</span> 15/04/2026
                 </div>
-                <h3 class="font-bold text-xl mb-3 group-hover:text-green-600 transition-colors line-clamp-title">
+                <h3 class="font-bold text-xl mb-3 group-hover:text-brand-green transition-colors line-clamp-title">
                     Xu hướng thiết kế bao bì nông sản 2026
                 </h3>
-                <p class="text-gray-500 text-sm leading-relaxed line-clamp-desc">
+                <p class="text-sm leading-relaxed line-clamp-desc">
                     Khám phá những xu hướng thiết kế bao bì nông sản mới nhất, từ màu sắc, chất liệu đến phong cách...
                 </p>
                 <div class="mt-auto pt-4">
-                    <a href="blog-post.html " class="text-green-600 font-bold text-sm flex items-center group-hover:gap-2 transition-all">
-                        Đọc thêm <span class="ml-1">→</span>
-                    </a>
+                    <a href="news.html" class="text-brand-green font-bold text-sm flex items-center group-hover:gap-2 transition-all">Đọc thêm <span class="ml-1">→</span></a>
                 </div>
             </div>
-            <div class="hover-card group cursor-pointer" data-aos="fade-up">
+            <div class="hover-card group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
                 <div class="aspect-ratio-box mb-5">
-                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế">
+                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế bao bì">
                 </div>
                 <div class="flex items-center text-xs text-gray-400 mb-3 font-medium">
                     <span class="mr-2">📅</span> 15/04/2026
                 </div>
-                <h3 class="font-bold text-xl mb-3 group-hover:text-green-600 transition-colors line-clamp-title">
-                    Xu hướng thiết kế bao bì nông sản 2026
+                <h3 class="font-bold text-xl mb-3 group-hover:text-brand-green transition-colors line-clamp-title">
+                    Nghệ thuật sử dụng giấy Mỹ thuật trong in lịch độc quyền
                 </h3>
-                <p class="text-gray-500 text-sm leading-relaxed line-clamp-desc">
-                    Khám phá những xu hướng thiết kế bao bì nông sản mới nhất, từ màu sắc, chất liệu đến phong cách...
+                <p class="text-sm leading-relaxed line-clamp-desc">
+                    Khám phá lý do giấy mỹ thuật trở thành lựa chọn ưu tiên cho các dòng sản phẩm quà tặng cao cấp...
                 </p>
                 <div class="mt-auto pt-4">
-                    <a href="blog-post.html" class="text-green-600 font-bold text-sm flex items-center group-hover:gap-2 transition-all">
-                        Đọc thêm <span class="ml-1">→</span>
-                    </a>
+                    <a href="news.html" class="text-brand-green font-bold text-sm flex items-center group-hover:gap-2 transition-all">Đọc thêm <span class="ml-1">→</span></a>
                 </div>
             </div>
-            
-
+            <div class="hover-card group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                <div class="aspect-ratio-box mb-5">
+                    <img src="image/anh1.jpeg" alt="Xu hướng thiết kế bao bì">
+                </div>
+                <div class="flex items-center text-xs text-gray-400 mb-3 font-medium">
+                    <span class="mr-2">📅</span> 15/04/2026
+                </div>
+                <h3 class="font-bold text-xl mb-3 group-hover:text-brand-green transition-colors line-clamp-title">
+                    Bí quyết chọn quà tặng Tết doanh nghiệp ý nghĩa
+                </h3>
+                <p class="text-sm leading-relaxed line-clamp-desc">
+                    Những gợi ý giúp doanh nghiệp lựa chọn quà tặng Tết vừa tinh tế vừa thể hiện được bản sắc thương hiệu...
+                </p>
+                <div class="mt-auto pt-4">
+                    <a href="news.html" class="text-brand-green font-bold text-sm flex items-center group-hover:gap-2 transition-all">Đọc thêm <span class="ml-1">→</span></a>
+                </div>
             </div>
+        </div>
 
-        <div class="text-center mt-16"  data-aos="fade-up">
-            <a href="blog.html" class="inline-block border-b-2 border-green-600 pb-1 text-green-600 font-bold hover:text-green-700 transition-all">
-                Xem tất cả bài viết →
-            </a>
+        <div class="text-center mt-16" data-aos="fade-up">
+            <a href="blog.html" class="inline-block border-b-2 border-brand-green pb-1 text-brand-green font-bold hover:text-brand-dark transition-all">Xem tất cả bài viết →</a>
         </div>
     </div>
 </section>
 
-    <footer class="bg-white border-t border-gray-100 pt-16 pb-8 px-4 md:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-            <div class="col-span-1 md:col-span-1">
-              <div class="flex items-center">
-                <a href="index.html">
-             <img src="image/x2Mf_logo (1).png" alt="Logo LICH Nông Nghiệp" class="h-12 w-auto object-contain">
-                 </a>
-            </div>
-                <p class="text-gray-500 text-sm">Giải pháp in ấn chuyên nghiệp cho nông nghiệp và doanh nghiệp.</p>
-            </div>
-            <div>
-                <h5 class="font-bold mb-6">Liên kết nhanh</h5>
-                <ul class="space-y-4 text-gray-500 text-sm">
-                    <li><a href="index.html" class="hover:text-green-600">Trang chủ</a></li>
-                    <li><a href="catalogue.html" class="hover:text-green-600">catalogue lịch</a></li>
-                    <li><a href="dich-vu.html" class="hover:text-green-600">Dịch vụ</a></li>
-                    <li><a href="blog.html" class="hover:text-green-600">Blog</a></li>
-                    <li><a href="lien-he.html" class="hover:text-green-600">Liên hệ</a></li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="font-bold mb-6">Thông tin liên hệ</h5>
-                <ul class="space-y-4 text-gray-500 text-sm">
-                    <li> 123 Đường Nông Nghiệp, Quận 1, TP.HCM</li>
-                    <li>0123 456 789</li>
-                    <li>info@lichnongnghiep.vn</li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="font-bold mb-6">Theo dõi chúng tôi</h5>
-                <div class="flex space-x-4">
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-green-600 hover:text-white transition-all cursor-pointer">f</div>
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-green-600 hover:text-white transition-all cursor-pointer">ig</div>
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-green-600 hover:text-white transition-all cursor-pointer">in</div>
-                </div>
+<footer class="site-footer bg-white border-t border-gray-100 pt-16 pb-8">
+    <div class="container-page grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div>
+            <a href="index.html" class="inline-block mb-4">
+                <img src="image/x2Mf_logo (1).png" alt="Logo Lịch Nông Nghiệp" class="h-12 w-auto object-contain">
+            </a>
+            <p>Giải pháp in ấn chuyên nghiệp cho nông nghiệp và doanh nghiệp — từ lịch Tết, bao bì đến ấn phẩm quà tặng.</p>
+        </div>
+        <div>
+            <h5 class="font-bold mb-6 text-slate-900">Liên kết nhanh</h5>
+            <ul class="space-y-3 text-sm">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="catalogue.html">Catalogue lịch</a></li>
+                <li><a href="dich-vu.html">Dịch vụ</a></li>
+                <li><a href="in-lich-tet.html">In lịch Tết</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="About.html">Về chúng tôi</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5 class="font-bold mb-6 text-slate-900">Thông tin liên hệ</h5>
+            <ul class="space-y-3 text-sm">
+                <li>Văn phòng: Nhà lô 4, tập thể Tin học, phường Cầu Giấy, TP.Hà Nội</li>
+                <li>Xưởng: Số 54, Ngõ 459 phố Bạch Mai, TP.Hà Nội</li>
+                <li>Hotline: <a href="tel:0848332468">0848.332.468</a> – 0368.219.865 – 0971.789.922</li>
+                <li><a href="mailto:Ketoan.inbaobinn2022@gmail.com">Ketoan.inbaobinn2022@gmail.com</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5 class="font-bold mb-6 text-slate-900">Theo dõi chúng tôi</h5>
+            <div class="flex space-x-4">
+                <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
             </div>
         </div>
-        <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs">
-            <p>© 2026 LICH nông nghiệp. Tất cả quyền được bảo lưu.</p>
-            <div class="flex space-x-6 mt-4 md:mt-0">
-                <a href="#">Chính sách bảo mật</a>
-                <a href="#">Điều khoản dịch vụ</a>
-            </div>
+    </div>
+    <div class="container-page border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs gap-4">
+        <p>© 2026 Lịch Nông Nghiệp. Tất cả quyền được bảo lưu.</p>
+        <div class="flex space-x-6">
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản dịch vụ</a>
         </div>
-    </footer>
+    </div>
+</footer>
 
-</body>
+<div class="floating-actions">
+    <a href="tel:0848332468" class="floating-phone" aria-label="Gọi điện">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+    </a>
+    <a href="https://zalo.me/0848332468" target="_blank" rel="noopener" class="floating-zalo" aria-label="Chat Zalo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" class="w-7 h-7">
+    </a>
+    <a href="https://m.me/your.facebook.id" target="_blank" rel="noopener" class="floating-messenger" aria-label="Chat Messenger">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.908 1.462 5.497 3.746 7.158V22l3.418-1.875c.875.243 1.8.375 2.836.375 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.091 12.116l-2.582-2.753-5.045 2.753 5.545-5.889 2.582 2.753 5.045-2.753-5.545 5.889z"/></svg>
+    </a>
+</div>
+
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 1000, // Độ dài hiệu ứng (ms)
-    once: true,     // Chỉ chạy 1 lần khi cuộn tới
-    offset: 100,    // Khoảng cách từ mép màn hình mới bắt đầu chạy
-  });
-</script>
 <script src="script.js"></script>
 </body>
 </html>

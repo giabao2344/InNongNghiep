@@ -1,4 +1,29 @@
-// Danh sách ảnh và nội dung tương ứng cho Banner
+/* =========================================================
+   LỊCH NÔNG NGHIỆP — SHARED SITE SCRIPT
+   ========================================================= */
+
+/* ---------- 1. Mobile menu toggle (dùng chung mọi trang) ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
+        });
+        // Đóng menu khi bấm 1 link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    }
+
+    // ---------- 2. Khởi tạo AOS nếu có ----------
+    if (window.AOS) {
+        AOS.init({ duration: 900, once: true, offset: 60 });
+    }
+});
+
+/* ---------- 3. Banner slider (chỉ chạy nếu trang có #banner-img) ---------- */
 const slides = [
     {
         image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2000",
@@ -15,59 +40,58 @@ const slides = [
 ];
 
 let currentIndex = 0;
+let autoSlide;
 
-// Lấy các phần tử từ HTML
-const imgElement = document.getElementById('banner-img');
-const titleElement = document.getElementById('banner-title');
-const dots = document.querySelectorAll('.dot');
-
-// Hàm cập nhật Slide
 function updateSlide(index) {
+    const imgElement = document.getElementById('banner-img');
+    const titleElement = document.getElementById('banner-title');
+    const dots = document.querySelectorAll('.dot');
     if (!imgElement || !titleElement) return;
 
-    // Hiệu ứng mờ dần
     imgElement.style.opacity = 0;
-    
     setTimeout(() => {
         imgElement.src = slides[index].image;
         titleElement.innerHTML = slides[index].title;
-        imgElement.style.opacity = 0.6; // Giữ độ mờ theo thiết kế
-        
-        // Cập nhật trạng thái các dấu chấm (Dots)
+        imgElement.style.opacity = 0.6;
+
         dots.forEach((dot, i) => {
-            if (i === index) {
-                dot.classList.add('bg-white');
-                dot.classList.remove('bg-white/50');
-            } else {
-                dot.classList.add('bg-white/50');
-                dot.classList.remove('bg-white');
-            }
+            dot.classList.toggle('bg-white', i === index);
+            dot.classList.toggle('bg-white/50', i !== index);
         });
     }, 300);
 }
 
-// Hàm chuyển sang ảnh tiếp theo
 function nextSlide() {
     currentIndex = (currentIndex + 1) % slides.length;
     updateSlide(currentIndex);
 }
 
-// Hàm quay lại ảnh trước
 function prevSlide() {
     currentIndex = (currentIndex - 1 + slides.length) % slides.length;
     updateSlide(currentIndex);
 }
 
-// Tự động chuyển ảnh sau mỗi 5 giây
-let autoSlide = setInterval(nextSlide, 5000);
-
-// Dừng tự động chuyển khi người dùng tự nhấn nút (tránh bị nhảy ảnh liên tục)
 function resetTimer() {
     clearInterval(autoSlide);
     autoSlide = setInterval(nextSlide, 5000);
 }
 
-// Gán sự kiện cho các nút bấm (nếu bạn không dùng onclick trực tiếp trong HTML)
-// Cách này sạch hơn là viết onclick trong thẻ HTML
-document.querySelector('[onclick="prevSlide()"]').onclick = () => { prevSlide(); resetTimer(); };
-document.querySelector('[onclick="nextSlide()"]').onclick = () => { nextSlide(); resetTimer(); };
+document.addEventListener('DOMContentLoaded', () => {
+    const bannerImg = document.getElementById('banner-img');
+    if (!bannerImg) return; // Trang không có banner thì bỏ qua
+
+    autoSlide = setInterval(nextSlide, 5000);
+
+    const prevBtn = document.querySelector('[data-slide="prev"]');
+    const nextBtn = document.querySelector('[data-slide="next"]');
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetTimer(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetTimer(); });
+
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            currentIndex = i;
+            updateSlide(currentIndex);
+            resetTimer();
+        });
+    });
+});
